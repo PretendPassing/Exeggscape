@@ -1,0 +1,67 @@
+{
+  "version": "0.8.6-alpha",
+  "built_at_utc": "2026-09-17T13:05:07Z",
+  "toolchain": {
+    "go": "go1.23.1",
+    "target": "windows/amd64",
+    "cgo": false,
+    "trimpath": true,
+    "buildvcs": false
+  },
+  "exe": {
+    "bytes": 1962496,
+    "sha256": "e1a99ac5b980cc6515bd233e3071adaf8eec04e01c711111d1ceabaa574976ab",
+    "build_id": "nh8TNEjDqK8Sq3VnLD4J/Q5VnKaqzIA5Yvg9MWM54/JXCGmNnxogs9nqXu9u0a/d6Ct4hpYkzkskF87Hyq6"
+  },
+  "verified": {
+    "go_test": "PASS",
+    "go_test_race": "PASS",
+    "go_vet": "PASS",
+    "windows_ui_test_compile": "PASS",
+    "windows_cross_build": "PASS",
+    "windows_visual_execution": "PASS (user-supplied Ball-only and Bait + Rock screenshots)"
+  },
+  "ui_contracts": {
+    "rules_selector": "visible only in Bait + Rock mode",
+    "ball_only_rules_selector": "hidden",
+    "search_start": 0,
+    "advanced_options": [
+      "Maximum advances",
+      "Minimum safe cluster",
+      "Number of results"
+    ]
+  },
+  "rng_contracts": {
+    "core_vs_v0.8.5": "BYTE IDENTICAL",
+    "sweet_scent_lead": 259,
+    "fishing_lead": 52,
+    "fishing_difference": -207,
+    "realtime_first_phase_reduction": -7,
+    "later_phase_adjustment": 0,
+    "bite_manipulation": "not implemented because it is not retail validated"
+  },
+  "retail_regression": {
+    "species": "Dragonair",
+    "encounter_seed": "6FEFA0E3",
+    "pid": "207903DC",
+    "previous_seed": "7A7B3C30",
+    "pid_rolls": 3,
+    "phases": [7372, 605, 5700]
+  },
+  "changes": [
+    "Hide the International/Japanese Rules selector while Ball-only mode is active.",
+    "Show and enable the Rules selector only while Bait + Rock mode is active.",
+    "Remove Search start from the desktop UI and always begin UI searches at advance 0.",
+    "Expand the remaining three Advanced Options fields across the complete row.",
+    "Rename the user-facing Search end field to Maximum advances.",
+    "Add GitHub-ready README, user guide, metadata, publishing guide, issue form, release notes, and lossless screenshots."
+  ],
+  "key_file_sha256": {
+    "internal/ui/app_windows.go": "c8b4493ef60e11a911e7b1fc3390f78b8f11829adc4c3ff52b804f22de71a4d8",
+    "README.md": "4883a0791c073e13dfa186a216730c90dcf2bde7eacd41f149d813c56c33b450",
+    "docs/USER_GUIDE.md": "3b437eaf466756ee6dbbc4100ba539dc07cb278f6f846752b769db48b6f8d5c4",
+    "RELEASE_NOTES_v0.8.6-alpha.md": "9873b9d769a9340ad589ddefed798b75c2278634a85afc799c5ef347e265ffba",
+    "docs/images/exeggscape-ball-only.png": "7d2945efe74ecfe6f3050f6c87dcbb7075d18c066994122b8a2370d8da547cc0",
+    "docs/images/exeggscape-bait-rock.png": "865525b3e4a00d6536efe516aacecbb3fef30f31328ed5a1697ca2a3c5df5dc3"
+  }
+}
