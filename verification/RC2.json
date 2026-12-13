@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0-rc.2",
+  "tested_on": "2026-12-10",
+  "target": "Windows x64 (GUI subsystem)",
+  "go_version": "go1.27.4",
+  "gui_sha256": "5b58bdb24fe97012feb8ade9a2b21d17305bdc77755b360493400e9e8834cd6e",
+  "tests_passed_including_subtests": 121,
+  "top_level_tests_passed": 54,
+  "portable_tests_and_race_detector": "pass",
+  "portable_vet": "pass",
+  "windows_vet_excluding_unsafeptr": "pass",
+  "layout": {
+    "fixed_footer": "lead, minimum, maximum routes, info view and quick guide",
+    "tested_dpi": [
+      96,
+      120,
+      144,
+      192
+    ],
+    "sampled_single_line_labels": 336,
+    "label_width_check": "Passed for 8 layout widths in 6 languages using Noto Sans / Noto Sans CJK as substitute fonts."
+  },
+  "header_badge": {
+    "source_matches_original": true,
+    "visible_pixels_96_dpi": [
+      47,
+      48
+    ],
+    "icon_resources_verified": 9
+  },
+  "slowpoke_fishing": {
+    "language": "it",
+    "encounter_seed": "72703E41",
+    "pid": "49FECEC8",
+    "mode": "bait-rock",
+    "search_end": 50000000,
+    "higher": [
+      12273,
+      5874,
+      3720
+    ],
+    "same_or_lower": [
+      12279,
+      5874,
+      3720
+    ],
+    "three_recommendations_checked": true
+  },
+  "gui_runtime": "Wine exited before the window opened. Layout, badge raster and PE icon resources were separately checked.",
+  "retail_scope": "Equal-level grouping follows the FRLG Safari transition branch. For individual hardware observations see docs/VALIDATION.md."
+}

@@ -1,0 +1,247 @@
+{
+  "request": {
+    "species_dex": 113,
+    "encounter_seed": 465397681,
+    "pid": 1858791928,
+    "game_language": "es",
+    "mode": "bait-rock",
+    "method": "sweet-scent",
+    "minimum": 7,
+    "recommend": false,
+    "search_end": 250000,
+    "results": 5
+  },
+  "encounter": {
+    "encounter_seed": 465397681,
+    "base_seed": 1460127094,
+    "pid": 1858791928,
+    "nature_index": 3,
+    "pid_rolls": 4,
+    "generation_calls": 13,
+    "slot_roll": 99,
+    "level_roll": 64144
+  },
+  "profile": {
+    "language": "es",
+    "text_lag": 76,
+    "bait_lag": 771,
+    "ball_lag": 69,
+    "japanese_flee": false,
+    "validation_edition": "LeafGreen"
+  },
+  "math": {
+    "base_factor": 2,
+    "bait_factor": 3,
+    "final_factor": 6,
+    "base_threshold": 30840,
+    "bait_threshold": 34952,
+    "final_threshold": 41942,
+    "text_flee": 45,
+    "bait_flee": 10
+  },
+  "routes": [
+    {
+      "phases": [
+        3661,
+        6033,
+        8695
+      ],
+      "windows": [
+        {
+          "start": 6816,
+          "end": 6831,
+          "aim": 6748,
+          "width": 7,
+          "guard_start": 6740,
+          "guard_end": 6755,
+          "lag": 76
+        },
+        {
+          "start": 19559,
+          "end": 19623,
+          "aim": 18820,
+          "width": 31,
+          "guard_start": 18788,
+          "guard_end": 18851,
+          "lag": 771
+        },
+        {
+          "start": 36283,
+          "end": 36301,
+          "aim": 36224,
+          "width": 8,
+          "guard_start": 36214,
+          "guard_end": 36231,
+          "lag": 69
+        }
+      ],
+      "total": 18389,
+      "weakest": 7,
+      "recommended": true,
+      "alternative": "balanced"
+    },
+    {
+      "phases": [
+        3661,
+        19519,
+        14405
+      ],
+      "windows": [
+        {
+          "start": 6816,
+          "end": 6831,
+          "aim": 6748,
+          "width": 7,
+          "guard_start": 6740,
+          "guard_end": 6755,
+          "lag": 76
+        },
+        {
+          "start": 46522,
+          "end": 46603,
+          "aim": 45792,
+          "width": 39,
+          "guard_start": 45752,
+          "guard_end": 45831,
+          "lag": 771
+        },
+        {
+          "start": 74676,
+          "end": 74693,
+          "aim": 74616,
+          "width": 7,
+          "guard_start": 74608,
+          "guard_end": 74623,
+          "lag": 69
+        }
+      ],
+      "total": 37585,
+      "weakest": 7,
+      "recommended": false,
+      "alternative": "wider"
+    },
+    {
+      "phases": [
+        3661,
+        33817,
+        3179
+      ],
+      "windows": [
+        {
+          "start": 6816,
+          "end": 6831,
+          "aim": 6748,
+          "width": 7,
+          "guard_start": 6740,
+          "guard_end": 6755,
+          "lag": 76
+        },
+        {
+          "start": 75116,
+          "end": 75198,
+          "aim": 74388,
+          "width": 40,
+          "guard_start": 74346,
+          "guard_end": 74427,
+          "lag": 771
+        },
+        {
+          "start": 80818,
+          "end": 80836,
+          "aim": 80760,
+          "width": 8,
+          "guard_start": 80750,
+          "guard_end": 80767,
+          "lag": 69
+        }
+      ],
+      "total": 40657,
+      "weakest": 7,
+      "recommended": false,
+      "alternative": "wider"
+    },
+    {
+      "phases": [
+        53546,
+        2798,
+        3586
+      ],
+      "windows": [
+        {
+          "start": 106584,
+          "end": 106602,
+          "aim": 106518,
+          "width": 8,
+          "guard_start": 106508,
+          "guard_end": 106525,
+          "lag": 76
+        },
+        {
+          "start": 112856,
+          "end": 112922,
+          "aim": 112120,
+          "width": 32,
+          "guard_start": 112086,
+          "guard_end": 112151,
+          "lag": 771
+        },
+        {
+          "start": 119367,
+          "end": 119382,
+          "aim": 119306,
+          "width": 7,
+          "guard_start": 119298,
+          "guard_end": 119313,
+          "lag": 69
+        }
+      ],
+      "total": 59930,
+      "weakest": 7,
+      "recommended": false,
+      "alternative": "wider"
+    },
+    {
+      "phases": [
+        53546,
+        2798,
+        4684
+      ],
+      "windows": [
+        {
+          "start": 106584,
+          "end": 106602,
+          "aim": 106518,
+          "width": 8,
+          "guard_start": 106508,
+          "guard_end": 106525,
+          "lag": 76
+        },
+        {
+          "start": 112856,
+          "end": 112922,
+          "aim": 112120,
+          "width": 32,
+          "guard_start": 112086,
+          "guard_end": 112151,
+          "lag": 771
+        },
+        {
+          "start": 121560,
+          "end": 121580,
+          "aim": 121502,
+          "width": 9,
+          "guard_start": 121492,
+          "guard_end": 121511,
+          "lag": 69
+        }
+      ],
+      "total": 61028,
+      "weakest": 8,
+      "recommended": false,
+      "alternative": "wider"
+    }
+  ],
+  "scanned": 250000,
+  "complete": true,
+  "recommendation": "fastest_with_binding_minimum"
+}

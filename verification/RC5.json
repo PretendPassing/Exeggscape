@@ -1,0 +1,307 @@
+{
+  "version": "1.0.0-rc.5",
+  "tested_on": "2026-12-13",
+  "target": "Windows x64 (GUI subsystem)",
+  "go_version": "go1.27.4",
+  "gui_sha256": "16bdb4b35466ddf450a83fb1b0fc902ba42767c5a8861b430e02d9e394c5be55",
+  "top_level_tests_passed": 82,
+  "tests_passed_including_subtests": 149,
+  "portable_tests_and_race_detector": "pass",
+  "portable_vet": "pass",
+  "windows_vet_excluding_unsafeptr": "pass",
+  "info_view": {
+    "languages": 6,
+    "field_hints": [
+      "Encounter Seed",
+      "PID"
+    ],
+    "screenshots": {
+      "tenlines-searcher.jpg": "f9d376e890889e16e173b1c5262716f9f9f6f5910f1d64bde7b120f5ac8c21c5",
+      "tenlines-target-seed.jpg": "626955bf6edb7f3be19fd0aeebb9aeeec8538377a8f2aaefbb170e08329b4eb0",
+      "docs/images/eontimer-rc6-rc8.png": "f378b06208be2248e84f27c3eb2d1ee0eb1e6d39d78829e4ed14765b8a81b9f6",
+      "phases/rock-en.png": "bbea2b6e5aa27fdd289c3ccd086d01c7ac4b44fe176486684f1c4afd7d39b467",
+      "phases/bait-en.png": "581cc58af5beb355e89ea8c82e0fb048bc7d895951dd03fbee0e43282daadf5d",
+      "phases/ball-en.png": "0184c34bae62af2fdcda83e2fe1806e39ebc393678a690d1789649519bc6177a",
+      "phases/text-en.png": "696d743007faee1d29d4a662e285a875579d52aa42df33b7d2a2ac2c59914768",
+      "eontimer-tabs.png": "81806b5316b5d215d8b770351537f03bf4ad0549d05a2652219ba8a388c982a7",
+      "eontimer-phase.png": "92284e54f89b93fb86e17e335513ed50b37c2d2601f7ab90deca1b422bb9827c"
+    },
+    "example": {
+      "game": "LeafGreen",
+      "location": "Safari Zone Center",
+      "species": "Exeggcute",
+      "level": 24,
+      "encounter_seed": "BEAF9C34",
+      "pid": "E85091A9"
+    },
+    "example_pair_replayed_by_planner": true,
+    "original_screenshot_bytes_verified_in_executable": true,
+    "text_fit_check": {
+      "cases": 3348,
+      "overflow": [],
+      "check": "Info View layout for all six languages and 18 logical widths from 1040 to 3840. Approximation with Pango, Noto Sans and Noto Sans CJK JP at 16, 15, 14 or 13 px. The program measures the actual Windows font. Native display remains to be checked."
+    },
+    "eontimer_phase_units": {
+      "scope": "Added Exeggscape catch phases",
+      "controls": [
+        "C in EonTimer RC6 / Custom in EonTimer RC8",
+        "Phase 1: Seed ms (ms). Phase 2: Target Advance (Advances).",
+        "+ once for Ball only / three times for Bait + Rock",
+        "Unit",
+        "ms",
+        "Advances",
+        "Target"
+      ],
+      "surfaces": [
+        "Phase headers and copy buttons show the in-game action, the C / Custom tabs and the common phase editor.",
+        "Catch mode and Selected route provide timer help. Quick guide hover and keyboard focus show its own description."
+      ],
+      "app_languages": 6,
+      "text_fit": {
+        "cases": 3348,
+        "overflow": [],
+        "check": "Info View layout for all six languages and 18 logical widths from 1040 to 3840. Approximation with Pango, Noto Sans and Noto Sans CJK JP at 16, 15, 14 or 13 px. The program measures the actual Windows font. Native display remains to be checked."
+      },
+      "tab_by_version": {
+        "3.0.0-rc.6": "C",
+        "3.0.0-rc.8": "Custom"
+      },
+      "pictured_units": {
+        "RC6": "Advances in visible phase 3",
+        "RC8": "Advances in visible phase 2"
+      },
+      "guide_image": "docs/images/eontimer-rc6-rc8.png",
+      "added_phases": {
+        "ball_only": [
+          "Safari Ball A"
+        ],
+        "bait_rock": [
+          "Text A",
+          "Bait A",
+          "Safari Ball A"
+        ]
+      },
+      "rock": "One untimed rock after Bait A at the end of phase 2, during the Safari Ball phase.",
+      "at_client_1224_by_940": {
+        "Tabs": [
+          340,
+          26
+        ],
+        "Editor": [
+          332,
+          104
+        ],
+        "Game": [
+          240,
+          160
+        ]
+      },
+      "reference_images": {
+        "tab_sources": {
+          "6": {
+            "file": "image(20261211-114111).webp",
+            "sha256": "ad9d608b7dbb8e19db06e75a9b0c634c02729996571b49c7b0917f8e981c0020",
+            "crop": [
+              409,
+              39,
+              468,
+              65
+            ]
+          },
+          "8": {
+            "file": "image(20261211-114245).webp",
+            "sha256": "46e730425f9197b61d4e944560e4e29361ded4517481a062d7c87794cbec9657",
+            "crop": [
+              409,
+              39,
+              468,
+              65
+            ]
+          }
+        },
+        "shared_editor": {
+          "source": "image(20261211-114245).webp",
+          "fields_crop": [
+            295,
+            249,
+            508,
+            316
+          ],
+          "fields_origin": [
+            57,
+            2
+          ],
+          "add_bar_crop": [
+            247,
+            380,
+            579,
+            406
+          ]
+        },
+        "embedded": {
+          "eontimer-tabs.png": "81806b5316b5d215d8b770351537f03bf4ad0549d05a2652219ba8a388c982a7",
+          "eontimer-phase.png": "92284e54f89b93fb86e17e335513ed50b37c2d2601f7ab90deca1b422bb9827c"
+        }
+      },
+      "instruction_order": "On the phase columns and copy buttons, instructions for adding and filling EonTimer phases come before in-game inputs in all six languages."
+    },
+    "gameplay_references": {
+      "triggers": [
+        "phase column headers on hover",
+        "phase copy buttons on hover or Tab",
+        "catch-mode sequence instruction"
+      ],
+      "language": "English for all three visual examples. The cartridge language still selects the planner profile.",
+      "size": [
+        240,
+        160
+      ],
+      "display": "Full English game screen. The outline identifies encounter text, BAIT, BALL, or ROCK at its matching instruction. The untimed rock during phase 3 has no separate timer phase.",
+      "text_source": "User-supplied English DS Capture, shiny Chansey level 23. Window chrome excluded.",
+      "menu_source": "Pretend Passing’s three English DS Capture frames of Roku facing a level 22 female Venonat. Each preserves its original cursor. All 240 × 160 game pixels were recovered exactly from the 3× capture. Only the DS Capture window frame is excluded.",
+      "source_images": {
+        "ball": {
+          "original": "image(20261211-162925).png",
+          "original_sha256": "8208fbfe9cbd00c6b0c1a9f6037794a6b898dd5b1c6729908bf08f1ec35a4358",
+          "game_frame_sha256": "0184c34bae62af2fdcda83e2fe1806e39ebc393678a690d1789649519bc6177a"
+        },
+        "bait": {
+          "original": "image(20261211-162933).png",
+          "original_sha256": "7c38da58d5068df425f1f4599ce562b75ad7672b4ade583e17d1cbf4dbf29108",
+          "game_frame_sha256": "581cc58af5beb355e89ea8c82e0fb048bc7d895951dd03fbee0e43282daadf5d"
+        },
+        "rock": {
+          "original": "image(20261211-162940).png",
+          "original_sha256": "f801eb590415c698e7bb05097b394202dec129feed0180708972ef90281b058c",
+          "game_frame_sha256": "bbea2b6e5aa27fdd289c3ccd086d01c7ac4b44fe176486684f1c4afd7d39b467"
+        }
+      }
+    },
+    "disclosure": {
+      "initial_state": "expanded on each launch",
+      "control": "Native push-like checkbox on the Info View heading",
+      "layout_test": "TestCollapsingInfoViewGivesTheSpaceToTheResults",
+      "windows_interaction_test": "TestNativeTabActivatesFieldAndInfoView (cross-compiled only)",
+      "open_height": 176,
+      "closed_height": 43,
+      "duration_ms": 160,
+      "respects_client_area_animation": true,
+      "tests": [
+        "TestFoldFramesStayAligned",
+        "TestFoldReversalAndDelayedFrame",
+        "TestCompactInfoReferenceSizes",
+        "TestDisclosureBodyIsClippedContinuously",
+        "TestWindowMoveDoesNotResetFold",
+        "TestFoldRefreshesOnlyWhenPaginationChanges"
+      ],
+      "motion": "Clip the text with the moving panel. Batch visibility and placement in one frame. The open and closed endpoints are unchanged.",
+      "refresh": "Defer one repaint of the moving band per tick, without forcing a whole-window paint. Skip route updates when the visible page still fits.",
+      "title": "Keep the direction arrow and native keyboard control. Omit the painted focus rectangle on the Info View title."
+    },
+    "hover": {
+      "neutral_delay_ms": 95,
+      "frame_interval_ms": 16,
+      "keyboard": "Immediate",
+      "idle": "Clear the old hint and pictures in the margins and under the last row. A direct switch to another parameter cancels the idle update.",
+      "paint": "Retain shared artwork and reuse text measurements until language, viewport or DPI change."
+    },
+    "startup": "Lay out native controls in a batch, avoid permanent window-wide compositing, and present the first paint after setting focus and hover where desktop composition supports it. Native test compiled only."
+  },
+  "lead_controls": {
+    "selected_background": "#2D6843",
+    "selected_foreground": "#F6F9F2",
+    "uses_system_palette_in_high_contrast": true,
+    "radio_dot_drawn": false,
+    "location": "Upper target form beneath species",
+    "selection": "Required for a new target; equality uses the same-or-lower preset",
+    "equal_button_sizes": true,
+    "search_separation": "At least 32 logical pixels horizontally and 24 vertically across widths 570 through 2048"
+  },
+  "retained_route_from_screenshot": {
+    "species": "Slowpoke",
+    "encounter_seed": "90278C84",
+    "pid": "4D70CA42",
+    "phases": [
+      4841,
+      3147,
+      4251
+    ],
+    "timing_windows": [
+      29,
+      69,
+      16
+    ]
+  },
+  "gui_runtime": "Windows x64 GUI and native tests cross-compiled. This host cannot run the native visual checks. Windows interaction and animation smoothness are unverified.",
+  "layout": {
+    "field_captions": "24 logical pixels or more with a 6-pixel gap to controls; checked at 96, 120, 144 and 192 DPI.",
+    "guide_and_credit": "Bottom-right of the full-width Info View. The credit sits beside the button. The guide ends eight logical pixels above the panel bottom.",
+    "narrow_windows": "Fits the drawing scale and fonts to the client. Overflowing results are paginated.",
+    "search_limits": "In the target form, immediately before Find routes in keyboard order.",
+    "results": "Native report header spans the list client. Bait + Rock has seven columns and Ball only has five.",
+    "screenshot_geometry": {
+      "client": [
+        1224,
+        940
+      ],
+      "list": {
+        "X": 20,
+        "Y": 328,
+        "W": 1184,
+        "H": 263
+      },
+      "native_test": "TestNativeReportHeaderAndContext, TestNativeTabActivatesFieldAndInfoView and TestNativePhasePaintsTimerAndGameTogether (cross-compiled only)"
+    },
+    "route_actions": "Original horizontal copy row. Selecting a result updates the values without opening the EonTimer tutorial.",
+    "keyboard_focus": "Encounter Seed, PID, Minimum window and Maximum routes receive a whole-field focus frame. Keyboard help persists until actual pointer movement or a mouse click.",
+    "table_refresh": "Keep unchanged columns and cells. Batch native table updates and limit progress messages to one pending update per search. Input changes invalidate old results.",
+    "window_move": "Unchanged client size and DPI do not trigger layout or interrupt the fold."
+  },
+  "localization_review": {
+    "message_keys_per_language": {
+      "English": 97,
+      "German": 97,
+      "Japanese": 97,
+      "Spanish": 97,
+      "French": 97,
+      "Italian": 97
+    },
+    "scenarios": "Ball only and Bait + Rock for both Fishing and Sweet Scent in all six UI languages. Checks verify phase order and final beep, EonTimer labels, per-mode additions and correspondence to the two lead choices.",
+    "nature_names": {
+      "all": 150,
+      "differences": []
+    },
+    "japanese_retail_strings": {
+      "game": "Japanese FireRed 1.0",
+      "safari_menu_labels": [
+        "ボール",
+        "エサだま",
+        "いしころ",
+        "にげる"
+      ],
+      "wild_species_names_checked": 24,
+      "nature_names_checked": 25,
+      "sweet_scent": "あまいかおり"
+    },
+    "community_terminology_references": {
+      "es": "https://frentebatalla.com/rfuego_vhoja/guia_10.html",
+      "fr": "https://www.pokepedia.fr/Parc_Safari_(Kanto)",
+      "it": "https://wiki.pokemoncentral.it/Zona_Safari_(Kanto)"
+    },
+    "independent_native_speaker_signoff": "Pending."
+  },
+  "retail_scope": {
+    "platform": "Original Game Boy Advance cartridges",
+    "nintendo_switch": "Unverified; README distinguishes original GBA coverage from Switch."
+  },
+  "quick_guide": {
+    "mode_sections": [
+      "Ball only",
+      "Bait + Rock"
+    ],
+    "localized_method_and_mode_cases": 24,
+    "content_test": "TestQuickGuideCoversBothModesAndExplainsItsButton",
+    "bait_rock_reason": "Both the guide and the catch mode hint describe potentially shorter routes for rare and common targets.",
+    "order": "Both mode-specific + instructions precede Unit, Target, the encounter anchor and actions."
+  }
+}

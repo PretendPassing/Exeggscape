@@ -1,0 +1,59 @@
+{
+  "badge_preserved": true,
+  "ico_frames": [
+    [
+      57,
+      58
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      20,
+      20
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      40,
+      40
+    ],
+    [
+      48,
+      48
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      128,
+      128
+    ]
+  ],
+  "resources": [
+    {
+      "file": "rsrc_windows_amd64.syso",
+      "group_id": 1,
+      "language": 1033,
+      "frames": 9,
+      "all_icon_payloads_match_ico": true
+    },
+    {
+      "file": "Exeggscape.exe",
+      "group_id": 1,
+      "language": 1033,
+      "frames": 9,
+      "all_icon_payloads_match_ico": true
+    }
+  ],
+  "rule_timing_selection_hashes_unchanged": true,
+  "native_visual_test_performed": false
+}

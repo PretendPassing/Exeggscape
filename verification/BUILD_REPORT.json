@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0-preview.4",
+  "date_local": "2026-11-21",
+  "clean_rewrite": true,
+  "original_reference_files_unchanged": 42,
+  "go_version": "go version go1.27.4 linux/amd64",
+  "checks": [
+    {
+      "check": "tests",
+      "exit_code": 0,
+      "seconds": 0.759
+    },
+    {
+      "check": "race",
+      "exit_code": 0,
+      "seconds": 1.992
+    },
+    {
+      "check": "vet_portable",
+      "exit_code": 0,
+      "seconds": 0.387
+    },
+    {
+      "check": "vet_windows_filtered",
+      "exit_code": 0,
+      "seconds": 0.243
+    }
+  ],
+  "passed_test_cases_including_subtests": 107,
+  "windows_native_pointer_vet": {
+    "expected_os_owned_address_diagnostics": 5,
+    "other_analyzers_pass": true,
+    "details": "final_windows_native_pointer_diagnostics.txt"
+  },
+  "binaries": {
+    "Exeggscape.exe": {
+      "bytes": 3268608,
+      "sha256": "8ad2b487647d130b0be3facd6ecd2405d1139cdf2128edf01b70c845a80b55f7",
+      "architecture": "Windowsx64",
+      "subsystem": 2
+    },
+    "Exeggscape-CLI.exe": {
+      "bytes": 2956288,
+      "sha256": "2abed451c8655a021b4a3fa95cd12ecd0676dda4ee0d7e1f10daa20cb4acb2c5",
+      "architecture": "Windowsx64",
+      "subsystem": 3
+    }
+  },
+  "windows_runtime": {
+    "status": "NOT_EXECUTED_IN_THIS_ENVIRONMENT",
+    "reason": "Wine/Xvfb attempt blocked before app launch by AF_UNIX IPC restrictions; Windows native GUI acceptance pending."
+  },
+  "acceptance_scope": "Six prior Chansey Bait+Rock retail calibration recipes independently checked, new search results verified mathematically; user additional species/catch-mode/newGUI tests precede final1.0.",
+  "hardware_selector_correction": {
+    "removed_from": [
+      "GUI",
+      "settings",
+      "CLI"
+    ],
+    "console_selection": "EonTimer only",
+    "model_and_planner_files_unchanged": 15,
+    "advance_values_unchanged": true,
+    "legacy_hardware_setting_ignored_and_dropped": true,
+    "duration_display": "Fixed59.7275fps comparison display only; never copied as timerinput.",
+    "as_of": "Preview2; remains removed"
+  },
+  "recommendation_correction": {
+    "toggle_removed": true,
+    "top_ranked_recommendations": 3,
+    "absolute_floor": 6,
+    "chosen_minimum_applies_to": "additional rows after recommendations",
+    "ranking": "descending recommendation utility in both groups; no forced faster/wider slots",
+    "duplicates": false,
+    "unchanged_rule_generation_timing_geometry_files": 10
+  },
+  "advanced_render_correction": {
+    "user_reported": "Persistent artifacts in Preview2 Windows screenshots when toggling advanced settings",
+    "changes": [
+      "deterministic non-copying child repositioning",
+      "sibling clipping",
+      "opaque static backgrounds",
+      "parent/descendant/frame erase and redraw",
+      "measure and clip oversized closed combo hosts without clipping separate popup"
+    ],
+    "source_review": "Independent region ownership, DPI and popup separation review passed",
+    "visual_retest": "PENDING_USER_WINDOWS_RETEST"
+  },
+  "preview4_presentation": {
+    "window_and_header": "Exeggscape",
+    "subtitle": "FRLG Safari Zone Catch Planner",
+    "credit": "Researched by Pretend Passing",
+    "help": "Short operating instructions only",
+    "icons": "Embeddedicon group1,9PNGframes including untouchedsourcebadge, class/window small+large andDPIrefresh",
+    "table": "No empty-area gridlines; nativefullrowselectionanddoublebuffer preserved",
+    "duration": "Explicit h/min/s,3decimal seconds; numericcomparisonrate unchanged",
+    "clipboard": "One numericAdvancevalue perphasebutton;3BRbuttons or1BallOnlybutton;noCopyAll",
+    "gui_horizon": 50000000,
+    "editable_or_saved_horizon": false,
+    "advanced_fields": [
+      "Additional-route minimum",
+      "Result count"
+    ],
+    "model_planner_files_unchanged": 15,
+    "visual_acceptance": "UserWindowsretestpending"
+  }
+}

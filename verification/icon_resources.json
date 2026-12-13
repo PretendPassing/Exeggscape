@@ -1,0 +1,47 @@
+{
+  "executable": "exeggscape-icons-check.exe",
+  "group_resource_id": 1,
+  "png_icon_frames": 9,
+  "dimensions": [
+    [
+      57,
+      58
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      20,
+      20
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      40,
+      40
+    ],
+    [
+      48,
+      48
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      128,
+      128
+    ]
+  ],
+  "original_badge_png_preserved_exactly": true,
+  "badge_sha256": "ab34ba38d18b037db991ec54f7f97e0906d88d294028c83657dc9e8498080697",
+  "executable_sha256": "34efec28846574a567781bf5b4ea05cc0fc2b4f61a585ac9b172a9e81fcbea40",
+  "runtime_visual_verification": "Not performed by this PE resource check"
+}

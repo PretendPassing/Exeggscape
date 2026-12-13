@@ -1,0 +1,2 @@
+ok  	exeggscape/internal/model	1.020s
+ok  	exeggscape/internal/planner	1.231s

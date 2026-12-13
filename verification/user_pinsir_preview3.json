@@ -1,0 +1,241 @@
+{
+  "request": {
+    "species_dex": 127,
+    "encounter_seed": 1919958593,
+    "pid": 1241435848,
+    "game_language": "it",
+    "mode": "bait-rock",
+    "method": "sweet-scent",
+    "minimum": 7,
+    "search_end": 50000000,
+    "results": 5
+  },
+  "encounter": {
+    "encounter_seed": 1919958593,
+    "base_seed": 2761727046,
+    "pid": 1241435848,
+    "nature_index": 23,
+    "pid_rolls": 89,
+    "generation_calls": 183,
+    "slot_roll": 96,
+    "level_roll": 1565
+  },
+  "profile": {
+    "language": "it",
+    "text_lag": 76,
+    "bait_lag": 743,
+    "ball_lag": 69,
+    "japanese_flee": false,
+    "validation_edition": "LeafGreen"
+  },
+  "math": {
+    "base_factor": 3,
+    "bait_factor": 3,
+    "final_factor": 6,
+    "base_threshold": 34952,
+    "bait_threshold": 34952,
+    "final_threshold": 41942,
+    "text_flee": 45,
+    "bait_flee": 10
+  },
+  "routes": [
+    {
+      "phases": [
+        26255,
+        1147,
+        2228
+      ],
+      "windows": [
+        {
+          "start": 52174,
+          "end": 52187,
+          "aim": 52106,
+          "width": 6,
+          "guard_start": 52098,
+          "guard_end": 52111,
+          "lag": 76
+        },
+        {
+          "start": 55126,
+          "end": 55170,
+          "aim": 54406,
+          "width": 21,
+          "guard_start": 54384,
+          "guard_end": 54427,
+          "lag": 743
+        },
+        {
+          "start": 58937,
+          "end": 58950,
+          "aim": 58876,
+          "width": 6,
+          "guard_start": 58868,
+          "guard_end": 58881,
+          "lag": 69
+        }
+      ],
+      "total": 29630,
+      "weakest": 6,
+      "recommended": true
+    },
+    {
+      "phases": [
+        37759,
+        744,
+        2438
+      ],
+      "windows": [
+        {
+          "start": 75180,
+          "end": 75197,
+          "aim": 75114,
+          "width": 8,
+          "guard_start": 75104,
+          "guard_end": 75121,
+          "lag": 76
+        },
+        {
+          "start": 77324,
+          "end": 77376,
+          "aim": 76608,
+          "width": 25,
+          "guard_start": 76582,
+          "guard_end": 76633,
+          "lag": 743
+        },
+        {
+          "start": 81559,
+          "end": 81574,
+          "aim": 81498,
+          "width": 7,
+          "guard_start": 81490,
+          "guard_end": 81505,
+          "lag": 69
+        }
+      ],
+      "total": 40941,
+      "weakest": 7,
+      "recommended": true
+    },
+    {
+      "phases": [
+        26255,
+        4381,
+        3686
+      ],
+      "windows": [
+        {
+          "start": 52174,
+          "end": 52187,
+          "aim": 52106,
+          "width": 6,
+          "guard_start": 52098,
+          "guard_end": 52111,
+          "lag": 76
+        },
+        {
+          "start": 61582,
+          "end": 61648,
+          "aim": 60874,
+          "width": 32,
+          "guard_start": 60840,
+          "guard_end": 60905,
+          "lag": 743
+        },
+        {
+          "start": 68320,
+          "end": 68336,
+          "aim": 68260,
+          "width": 7,
+          "guard_start": 68252,
+          "guard_end": 68267,
+          "lag": 69
+        }
+      ],
+      "total": 34322,
+      "weakest": 6,
+      "recommended": true
+    },
+    {
+      "phases": [
+        37759,
+        5737,
+        18044
+      ],
+      "windows": [
+        {
+          "start": 75180,
+          "end": 75197,
+          "aim": 75114,
+          "width": 8,
+          "guard_start": 75104,
+          "guard_end": 75121,
+          "lag": 76
+        },
+        {
+          "start": 87301,
+          "end": 87372,
+          "aim": 86594,
+          "width": 35,
+          "guard_start": 86558,
+          "guard_end": 86629,
+          "lag": 743
+        },
+        {
+          "start": 122755,
+          "end": 122772,
+          "aim": 122696,
+          "width": 8,
+          "guard_start": 122686,
+          "guard_end": 122703,
+          "lag": 69
+        }
+      ],
+      "total": 61540,
+      "weakest": 8,
+      "recommended": false
+    },
+    {
+      "phases": [
+        37759,
+        5737,
+        19602
+      ],
+      "windows": [
+        {
+          "start": 75180,
+          "end": 75197,
+          "aim": 75114,
+          "width": 8,
+          "guard_start": 75104,
+          "guard_end": 75121,
+          "lag": 76
+        },
+        {
+          "start": 87301,
+          "end": 87372,
+          "aim": 86594,
+          "width": 35,
+          "guard_start": 86558,
+          "guard_end": 86629,
+          "lag": 743
+        },
+        {
+          "start": 125869,
+          "end": 125891,
+          "aim": 125812,
+          "width": 10,
+          "guard_start": 125800,
+          "guard_end": 125821,
+          "lag": 69
+        }
+      ],
+      "total": 63098,
+      "weakest": 8,
+      "recommended": false
+    }
+  ],
+  "scanned": 50000000,
+  "complete": true,
+  "recommendation": "balanced_120_seconds_per_weakest_position"
+}

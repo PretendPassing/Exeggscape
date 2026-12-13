@@ -1,0 +1,5 @@
+{
+  "source": "https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv/nature_names.csv",
+  "checked_names": 150,
+  "differences": []
+}

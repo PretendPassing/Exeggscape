@@ -1,0 +1,5 @@
+internal/ui/app_windows.go:161:25: possible misuse of unsafe.Pointer
+internal/ui/app_windows.go:165:30: possible misuse of unsafe.Pointer
+internal/ui/app_windows.go:180:23: possible misuse of unsafe.Pointer
+internal/ui/app_windows.go:195:17: possible misuse of unsafe.Pointer
+internal/ui/native_windows.go:279:30: possible misuse of unsafe.Pointer

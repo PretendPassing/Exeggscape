@@ -1,0 +1,692 @@
+{
+  "policy": "First up-to3 recommendations use absolute minimum6 independently of chosen7; additional routes enforce chosen7.",
+  "cases": [
+    {
+      "language": "de",
+      "scanned": 125000,
+      "complete": true,
+      "routes": [
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            539,
+            2122
+          ],
+          "widths": [
+            7,
+            17,
+            6
+          ],
+          "total": 6322
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            6035,
+            8689
+          ],
+          "widths": [
+            7,
+            31,
+            8
+          ],
+          "total": 18385
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            19521,
+            2301
+          ],
+          "widths": [
+            7,
+            39,
+            6
+          ],
+          "total": 25483
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            19521,
+            14399
+          ],
+          "widths": [
+            7,
+            39,
+            7
+          ],
+          "total": 37581
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33819,
+            3173
+          ],
+          "widths": [
+            7,
+            40,
+            8
+          ],
+          "total": 40653
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2800,
+            4678
+          ],
+          "widths": [
+            8,
+            32,
+            9
+          ],
+          "total": 61024
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2800,
+            3580
+          ],
+          "widths": [
+            8,
+            32,
+            7
+          ],
+          "total": 59926
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33819,
+            23544
+          ],
+          "widths": [
+            7,
+            40,
+            9
+          ],
+          "total": 61024
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "scanned": 125000,
+      "complete": true,
+      "routes": [
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            541,
+            2124
+          ],
+          "widths": [
+            7,
+            17,
+            6
+          ],
+          "total": 6326
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            6037,
+            8691
+          ],
+          "widths": [
+            7,
+            31,
+            8
+          ],
+          "total": 18389
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            19523,
+            2303
+          ],
+          "widths": [
+            7,
+            39,
+            6
+          ],
+          "total": 25487
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            19523,
+            14401
+          ],
+          "widths": [
+            7,
+            39,
+            7
+          ],
+          "total": 37585
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33821,
+            3175
+          ],
+          "widths": [
+            7,
+            40,
+            8
+          ],
+          "total": 40657
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2802,
+            4680
+          ],
+          "widths": [
+            8,
+            32,
+            9
+          ],
+          "total": 61028
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2802,
+            3582
+          ],
+          "widths": [
+            8,
+            32,
+            7
+          ],
+          "total": 59930
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33821,
+            23546
+          ],
+          "widths": [
+            7,
+            40,
+            9
+          ],
+          "total": 61028
+        }
+      ]
+    },
+    {
+      "language": "ja",
+      "scanned": 125000,
+      "complete": true,
+      "routes": [
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3662,
+            6377,
+            8353
+          ],
+          "widths": [
+            7,
+            6,
+            8
+          ],
+          "total": 18392
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3662,
+            49559,
+            6712
+          ],
+          "widths": [
+            7,
+            8,
+            7
+          ],
+          "total": 59933
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3662,
+            49559,
+            7810
+          ],
+          "widths": [
+            7,
+            8,
+            9
+          ],
+          "total": 61031
+        }
+      ]
+    },
+    {
+      "language": "es",
+      "scanned": 125000,
+      "complete": true,
+      "routes": [
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            537,
+            2128
+          ],
+          "widths": [
+            7,
+            17,
+            6
+          ],
+          "total": 6326
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            6033,
+            8695
+          ],
+          "widths": [
+            7,
+            31,
+            8
+          ],
+          "total": 18389
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            19519,
+            2307
+          ],
+          "widths": [
+            7,
+            39,
+            6
+          ],
+          "total": 25487
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            19519,
+            14405
+          ],
+          "widths": [
+            7,
+            39,
+            7
+          ],
+          "total": 37585
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33817,
+            3179
+          ],
+          "widths": [
+            7,
+            40,
+            8
+          ],
+          "total": 40657
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2798,
+            4684
+          ],
+          "widths": [
+            8,
+            32,
+            9
+          ],
+          "total": 61028
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2798,
+            3586
+          ],
+          "widths": [
+            8,
+            32,
+            7
+          ],
+          "total": 59930
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33817,
+            23550
+          ],
+          "widths": [
+            7,
+            40,
+            9
+          ],
+          "total": 61028
+        }
+      ]
+    },
+    {
+      "language": "fr",
+      "scanned": 125000,
+      "complete": true,
+      "routes": [
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            546,
+            2116
+          ],
+          "widths": [
+            7,
+            17,
+            6
+          ],
+          "total": 6323
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            6042,
+            8683
+          ],
+          "widths": [
+            7,
+            31,
+            8
+          ],
+          "total": 18386
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            19528,
+            2295
+          ],
+          "widths": [
+            7,
+            39,
+            6
+          ],
+          "total": 25484
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            19528,
+            14393
+          ],
+          "widths": [
+            7,
+            39,
+            7
+          ],
+          "total": 37582
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33826,
+            3167
+          ],
+          "widths": [
+            7,
+            40,
+            8
+          ],
+          "total": 40654
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2807,
+            4672
+          ],
+          "widths": [
+            8,
+            32,
+            9
+          ],
+          "total": 61025
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2807,
+            3574
+          ],
+          "widths": [
+            8,
+            32,
+            7
+          ],
+          "total": 59927
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33826,
+            23538
+          ],
+          "widths": [
+            7,
+            40,
+            9
+          ],
+          "total": 61025
+        }
+      ]
+    },
+    {
+      "language": "it",
+      "scanned": 125000,
+      "complete": true,
+      "routes": [
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            551,
+            2114
+          ],
+          "widths": [
+            7,
+            17,
+            6
+          ],
+          "total": 6326
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            6047,
+            8681
+          ],
+          "widths": [
+            7,
+            31,
+            8
+          ],
+          "total": 18389
+        },
+        {
+          "recommended": true,
+          "applicable_minimum": 6,
+          "phases": [
+            3661,
+            19533,
+            2293
+          ],
+          "widths": [
+            7,
+            39,
+            6
+          ],
+          "total": 25487
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            19533,
+            14391
+          ],
+          "widths": [
+            7,
+            39,
+            7
+          ],
+          "total": 37585
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33831,
+            3165
+          ],
+          "widths": [
+            7,
+            40,
+            8
+          ],
+          "total": 40657
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2812,
+            4670
+          ],
+          "widths": [
+            8,
+            32,
+            9
+          ],
+          "total": 61028
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            53546,
+            2812,
+            3572
+          ],
+          "widths": [
+            8,
+            32,
+            7
+          ],
+          "total": 59930
+        },
+        {
+          "recommended": false,
+          "applicable_minimum": 7,
+          "phases": [
+            3661,
+            33831,
+            23536
+          ],
+          "widths": [
+            7,
+            40,
+            9
+          ],
+          "total": 61028
+        }
+      ]
+    }
+  ]
+}

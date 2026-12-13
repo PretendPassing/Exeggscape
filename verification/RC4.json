@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0-rc.4",
+  "tested_on": "2026-12-11",
+  "target": "Windows x64 (GUI subsystem)",
+  "go_version": "go1.27.4",
+  "gui_sha256": "0a04fb4c75f8ec6007ef062984413ccabffe059032fe552ffed6e2e194e657b2",
+  "tests_passed_including_subtests": 124,
+  "top_level_tests_passed": 57,
+  "portable_tests_and_race_detector": "pass",
+  "portable_vet": "pass",
+  "windows_vet_excluding_unsafeptr": "pass",
+  "quick_guide_cases": 24,
+  "instruction_fit_check": {
+    "cases": 144,
+    "overflow": [],
+    "fonts": "Noto Sans and Noto Sans CJK JP as screen-font substitutes"
+  },
+  "retained_route_from_screenshot": {
+    "species": "Slowpoke",
+    "game_language": "en",
+    "method": "sweet-scent",
+    "mode": "bait-rock",
+    "seed": "90278C84",
+    "pid": "4D70CA42",
+    "phases": [
+      4841,
+      3147,
+      4251
+    ],
+    "timing_windows": [
+      29,
+      69,
+      16
+    ]
+  },
+  "gui_runtime": "Wine exited before opening the window. No native Windows visual test."
+}

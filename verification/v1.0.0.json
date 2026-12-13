@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "target": "Windows x64",
+  "build_tool": "go1.27.4",
+  "tested_on": "2026-12-13",
+  "candidate_gui_sha256": "16bdb4b35466ddf450a83fb1b0fc902ba42767c5a8861b430e02d9e394c5be55",
+  "gui_sha256": "9765d8b674ffa7eb5bbf9eb8f1173124a89b54a499628fa07fe5caf34cc6e173",
+  "cli_sha256": "2b7fb7b6ba898fd1b3d41bd59c904d20621379b504c15f272b804a48aae157fb",
+  "candidate_reproduced": true,
+  "engine_matches_rc5": true,
+  "top_level_tests_passed": 82,
+  "tests_passed_including_subtests": 149,
+  "race_detector": "pass",
+  "go_vet": "pass",
+  "windows_vet": "pass with unsafeptr disabled for Win32",
+  "windows_ui_tests_compiled": true,
+  "icon_frames": 9,
+  "native_windows_smoke_test": "Not run for this build. The Windows binaries were cross-compiled on Linux.",
+  "comparison": {
+    "encounter_seed": "90278C84",
+    "pid": "4D70CA42",
+    "species": 79,
+    "search_end": 400000,
+    "game_languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja"
+    ],
+    "catch_modes": [
+      "ball",
+      "bait-rock"
+    ],
+    "methods": [
+      "sweet-scent",
+      "fishing"
+    ],
+    "lead": [
+      "higher",
+      "same-or-lower"
+    ],
+    "combinations": 48,
+    "matching_routes": 144,
+    "differences": 0
+  }
+}

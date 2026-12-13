@@ -1,415 +1,133 @@
-# Exeggscape Research Notes
+# Research and calculation contract
 
-## 1. Scope
+These notes describe the measured model used by the rewrite. The authoritative research record was maintained separately throughout the emulator and retail tests. Older withdrawn hypotheses are not new calibration inputs.
 
-Exeggscape models Safari Zone catch manipulation for Pokémon FireRed and LeafGreen.
+## LCRNG
 
-The implementation contains 24 Safari species entries and supports:
+The orbit is the Generation III 32-bit LCRNG:
 
-- Ball only catch cluster search
-- Complete Bait plus Rock route search
-- International Safari flee rules
-- The currently expected Japanese Safari bug behaviour
-- Sweet Scent encounter timing
-- Fishing encounter timing
-- Method 1, Method 2 and Method 4 target verification
+```text
+next(s) = (0x41C64E6D × s + 0x6073) mod 2^32
+previous(s) = ((s − 0x6073) × 0xEEB9EB65) mod 2^32
+```
 
-Retail validation has so far been performed only with the German version of Pokémon FireRed.
+All route raw coordinates below use `Previous(EncounterSeed)` as index zero. A normal steady battle frame advances two raw calls. This does not make the four catch draws stride two: those draws are consecutive raw outputs.
 
-## 2. Research policy
+The encounter generator consumes slot, level and nature calls, then nature-matched PID attempts. The known generation count after the Encounter Seed is `5 + 2 × PIDRolls`. The accepted PID must match the supplied PID.
 
-A game behaviour is considered confirmed only when supported by appropriate emulator, TAS or retail evidence.
+## Measured game profiles
 
-A mathematical model implemented in the program is not automatically considered validation of the corresponding game behaviour.
+| Language | Text raw lag | Bait raw lag | Ball raw lag | Ball offset | Retail edition used |
+|---|---:|---:|---:|---:|---|
+| German | 76 | 767 | 77 | +37F | FireRed |
+| English | 76 | 763 | 69 | +33F | LeafGreen |
+| Japanese | 74 | 721 | 63 | +30F | FireRed 1.0 |
+| Spanish | 76 | 771 | 69 | +33F | LeafGreen |
+| French | 76 | 753 | 75 | +36F | FireRed |
+| Italian | 76 | 743 | 69 | +33F | LeafGreen |
 
-The source implementation was produced with AI assistance. Research measurements, requirements and acceptance evidence were supplied and checked by Pretend Passing.
+These lags map a before-A coordinate to the operational check coordinate. Text's late block ends at 76 raw in the five international profiles and 74 in Japanese. The measured Text discontinuities are at frames 30/35 internationally and 29/34 in Japanese.
 
-## 3. FRLG LCRNG
+Spanish Bait raw distances are exact, while the blind-prefix native-frame count was ambiguous. Its directly measured endpoint is 771 raw; the model does not silently replace that observation with an assumed native-frame count.
 
-The forward LCRNG transition is:
+The Ball offsets are operational mappings supported by the measured batches and the corresponding injection/retail route. They are not a claim that every individual check was isolated with a program-counter breakpoint in every language.
 
-    next = seed × 0x41C64E6D + 0x6073 mod 2³²
+## Safari thresholds
 
-The inverse transition is:
+Let `c` be the species catch rate and `f` its flee rate. Integer divisions below round down.
 
-    previous = (seed − 0x6073) × 0xEEB9EB65 mod 2³²
+- Base catch factor: `c × 100 / 1275`.
+- After Bait: `max(3, baseCatchFactor / 2)`.
+- After Rock: `min(20, baitCatchFactor × 2)`.
+- Base escape factor: `max(2, f × 100 / 1275)`.
+- International eating escape factor: `max(1, baseEscapeFactor / 4)`.
+- Japanese Bait/Rock behaviour retains the base escape factor.
 
-The high 16 bits are:
+The flee threshold is five times the relevant escape factor. A stay check passes when `High16(state) % 100 >= fleeThreshold`, including equality.
 
-    high16(seed) = seed >> 16
+For the catch factor, the integer catch calculation is:
 
-Stable Safari battles advance the LCRNG by two raw calls per GBA video frame.
+```text
+effectiveRate = factor × 1275 / 100
+odds = (effectiveRate × 15 / 10) / 3
+threshold = 1048560 / isqrt(isqrt(16711680 / odds))
+```
 
-## 4. PID verification
+A Ball succeeds only if each of four consecutive `High16` values is strictly below the threshold. Equality fails.
 
-Exeggscape recognises targets produced through:
+For Chansey, the unmodified, Bait-only and Bait + Rock thresholds are **30840**, **34952** and **41942**. The first flee threshold is **45**. After Bait, it is **10** internationally and **45** in Japanese. Other species use their own rates.
 
-- Method 1
-- Method 2
-- Method 4
+## Complete paired windows
 
-For a target with r accepted PID rolls:
+A natural run is a maximal consecutive raw interval of passing check starts. A width `K` requires `2K` core starts and two additional exterior guard starts.
 
-    generationCalls = 5 + 2r
+With even upper-middle before-A aim `R`:
 
-The generation call count is used when converting a raw cluster aim into an encounter timer interval.
+```text
+eLo = −floor(K / 2)
+eHi = eLo + K − 1
+core = [R − 1 + 2eLo, R + 2eHi]
+guards = [core.start − 1, core.end + 1]
+```
 
-The verification establishes the relationship between the Encounter Seed and PID. It does not independently establish the species, map, terrain, encounter slot, game version, language or IVs.
+For `K = 7`, the core runs from `R−7` through `R+6` and the exterior checks are `R−8` and `R+7`. Every raw start in that interval must pass. It is insufficient to find seven passing points on one parity.
 
-## 5. Encounter timing conversion
+The planner retains the full width that fits the selected middle and continuous route constraints. A large Bait run is not cut to the requested minimum.
 
-Let:
+## Retail conversion
 
-    a = raw cluster aim
-    r = PID roll count
-    g = 5 + 2r
-    L = encounter lead
+Let `r` be the verified PID-roll count and `R_T`, `R_B`, `R_C` be even before-A middle coordinates for Text, Bait and Ball. For Bait + Rock, let M be the encounter-method shift and L the calibrated first-phase adjustment.
 
-The nominal timer interval is:
+```text
+Phase1 = R_T / 2 + 291 − r + M + L
+Phase2 = (R_B − R_T − 6) / 2
+Phase3 = (R_C − R_B − 14) / 2
+```
 
-    nominalTimer = round(a / 2 + L − g / 2)
+The first phase already includes the retail −7 reduction. The interstage six and fourteen raw calls are kept in the continuous ledger. Rock remains untimed.
 
-Encounter leads:
+For Ball-only, the first retail interval is:
 
-| Encounter method | Lead |
-| --- | ---: |
-| Sweet Scent | 259 |
-| Fishing | 52 |
+```text
+Phase1 = R_C / 2 + 288 − r + M + L
+```
 
-The measured difference is:
+Here `R_C` is the before-A aim after subtracting the selected profile's Ball lag from the check aim. A language offset must not be lost by substituting an unadjusted check coordinate.
 
-    259 − 52 = 207
+| Method | M | L for a higher lead | L for a same-level or lower lead |
+|---|---:|---:|---:|
+| Sweet Scent | 0 | 0 | +6 |
+| Fishing | −207 | −44 | −38 |
 
-Fishing is anchored to A on the **Pokémon is on the hook** text.
+M represents the change of encounter anchor from Sweet Scent A to Hook A. L is the correction relative to the previous phase value for that same method. Both are in timer frames. For calibration, the CLI JSON records L in `first_phase_adjustment`, the roll count in `encounter.pid_rolls` and the resulting timer values in `routes[].phases`. The method-specific base equals the first timer value minus L. A lead level equal to the target takes the same wild battle transition branch as a lower lead (`GetWildBattleTransition` in FRLG). The observed mGBA and retail cases are listed in [validation](VALIDATION.md).
 
-## 6. Real time first interval correction
+## Reference fixture
 
-Real time EonTimer execution requires a reduction of 7 advances on the first displayed interval:
+Encounter `1BBD67B1`, previous `5707C576`, PID `6ECAE9F8`, four PID rolls, Adamant female Chansey level 23.
 
-    displayedFirstInterval = nominalFirstInterval − 7
+| Language | Before-A Text | Before-A Bait | Before-A Ball | Retail phases |
+|---|---:|---:|---:|---|
+| German | 6748 | 7910 | 36216 | 3661 / 578 / 14146 |
+| English | 6748 | 7914 | 36224 | 3661 / 580 / 14148 |
+| Japanese | 6750 | 101762 | 119312 | 3662 / 47503 / 8768 |
+| Spanish | 6748 | 7906 | 36224 | 3661 / 576 / 14152 |
+| French | 6748 | 7924 | 36218 | 3661 / 585 / 14140 |
+| Italian | 6748 | 7934 | 36224 | 3661 / 590 / 14138 |
 
-This applies only to:
+These fixed recipes are measured calibration references and are reconstructed independently by the regression tests. The rewritten search may select a different valid phase partition that exposes a wider Bait window at the same final catch target. The reference phases are therefore not an assertion about the first route returned by the new ranking.
 
-- The Ball only displayed interval
-- Bait plus Rock Phase 1
+For example, computed international routes satisfying a minimum of seven include:
 
-It does not apply to:
+| Language | Newly selected computed phases | Full guarded widths | Total advances |
+|---|---|---|---:|
+| German | 3661 / 6035 / 8689 | 7 / 31 / 8 | 18385 |
+| English | 3661 / 6037 / 8691 | 7 / 31 / 8 | 18389 |
+| Italian | 3661 / 6047 / 8681 | 7 / 31 / 8 | 18389 |
 
-- Phase 2
-- Phase 3
-- Raw RNG coordinates
-- TAS
-- RAM injection
-- Catch cluster boundaries
-- Route geometry
+These preserve each profile's corresponding final catch and total time. The wider Bait phase supersedes the narrower fixed calibration partition in the search ranking. At a minimum of six, the Italian fixture also admits `3661 / 551 / 2114`, widths `6 / 17 / 6`, total 6,326 advances. These are calculated application outputs; they have not inherited the earlier recipes' retail-capture status.
 
-This adjustment is performed automatically by Exeggscape and is not exposed as an end user instruction.
+The same score, `120 × weakestWidth − totalAdvances / 59.6555`, applies after candidate validity and dominance checks. One extra position in the weakest phase is valued at 120 seconds of waiting time. This exchange is an explicit preference; results describe the request's searched range, not a mathematical guarantee that a single time/tolerance preference is best for every user.
 
-## 7. Safari catch factor
+All routes meet the absolute per-phase floor of six. The first up to three result slots contain the highest-ranked recommendations independently of the chosen additional minimum. Remaining slots apply that minimum in every phase and retain their ranking order, excluding duplicate routes already recommended. The default five results therefore allow three leading recommendations and two additional matches. Raising the additional minimum changes the filtered matches, while leaving the first recommendations visible with their actual widths.
 
-The base Safari catch factor is:
-
-    baseFactor = floor(catchRate × 100 / 1275)
-
-Bait modifies the factor:
-
-    baitFactor = max(floor(baseFactor / 2), 3)
-
-Rock then modifies the bait factor:
-
-    finalFactor = min(baitFactor × 2, 20)
-
-The final factor is used for the Bait plus Rock Safari Ball.
-
-## 8. Shake threshold
-
-For a catch factor f:
-
-    effectiveCatchRate = floor(f × 1275 / 100)
-    odds = floor(floor(effectiveCatchRate × 15 / 10) / 3)
-    first = floor(sqrt(floor(16711680 / odds)))
-    second = floor(sqrt(first))
-    threshold = min(floor(1048560 / second), 65536)
-
-A shake check succeeds when:
-
-    high16(state) < threshold
-
-The Safari Ball uses four consecutive raw shake checks.
-
-## 9. Catch threshold table
-
-| Catch rate | Base factor | Ball threshold | Bait factor | Final factor | Bait plus Rock threshold |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 30 | 2 | 30840 | 3 | 6 | 41942 |
-| 45 | 3 | 34952 | 3 | 6 | 41942 |
-| 60 | 4 | 37448 | 3 | 6 | 41942 |
-| 75 | 5 | 38835 | 3 | 6 | 41942 |
-| 90 | 7 | 43690 | 3 | 6 | 41942 |
-| 120 | 9 | 45589 | 4 | 8 | 45589 |
-| 190 | 14 | 52428 | 7 | 14 | 52428 |
-| 225 | 17 | 55187 | 8 | 16 | 52428 |
-| 235 | 18 | 55187 | 9 | 18 | 55187 |
-| 255 | 20 | 55187 | 10 | 20 | 55187 |
-
-Because the game uses integer factor calculations, Bait plus Rock does not improve every catch rate.
-
-## 10. Safari flee factor
-
-The base escape factor is:
-
-    escapeFactor = max(floor(fleeRate × 100 / 1275), 2)
-    baseFleePercent = escapeFactor × 5
-
-The International Bait flee percentage is:
-
-    baitEscapeFactor = max(floor(escapeFactor / 4), 1)
-    baitFleePercent = baitEscapeFactor × 5
-
-A flee check is safe when:
-
-    high16(state) mod 100 >= fleePercent
-
-## 11. Regional rule models
-
-| Rule model | First flee check | Bait related flee check |
-| --- | --- | --- |
-| International | Species base flee percentage | Bait modified flee percentage |
-| Japanese model | Species base flee percentage | Species base flee percentage |
-
-The Japanese model represents the behaviour currently expected from the reported Japanese Safari Zone bug, where Bait and Rock alter catch factors without altering flee factors.
-
-This is the current research model. It has not yet been confirmed on Japanese retail hardware.
-
-The final Safari Ball threshold is produced by the same catch factor calculation in both regional models.
-
-## 12. Species thresholds
-
-| Species | Catch | Flee | Ball threshold | Bait plus Rock threshold | Base flee | International after Bait | Japanese model after Bait | Encounter |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Nidoran♀ | 235 | 50 | 55187 | 55187 | 15% | 5% | 15% | Sweet Scent |
-| Nidorina | 120 | 75 | 45589 | 45589 | 25% | 5% | 25% | Sweet Scent |
-| Nidoran♂ | 235 | 50 | 55187 | 55187 | 15% | 5% | 15% | Sweet Scent |
-| Nidorino | 120 | 75 | 45589 | 45589 | 25% | 5% | 25% | Sweet Scent |
-| Paras | 190 | 50 | 52428 | 52428 | 15% | 5% | 15% | Sweet Scent |
-| Parasect | 75 | 75 | 38835 | 41942 | 25% | 5% | 25% | Sweet Scent |
-| Venonat | 190 | 50 | 52428 | 52428 | 15% | 5% | 15% | Sweet Scent |
-| Venomoth | 75 | 75 | 38835 | 41942 | 25% | 5% | 25% | Sweet Scent |
-| Psyduck | 190 | 50 | 52428 | 52428 | 15% | 5% | 15% | Sweet Scent or fishing |
-| Poliwag | 255 | 50 | 55187 | 55187 | 15% | 5% | 15% | Fishing |
-| Slowpoke | 190 | 50 | 52428 | 52428 | 15% | 5% | 15% | Sweet Scent or fishing |
-| Doduo | 190 | 50 | 52428 | 52428 | 15% | 5% | 15% | Sweet Scent |
-| Exeggcute | 90 | 75 | 43690 | 41942 | 25% | 5% | 25% | Sweet Scent |
-| Rhyhorn | 120 | 75 | 45589 | 45589 | 25% | 5% | 25% | Sweet Scent |
-| Chansey | 30 | 125 | 30840 | 41942 | 45% | 10% | 45% | Sweet Scent |
-| Kangaskhan | 45 | 125 | 34952 | 41942 | 45% | 10% | 45% | Sweet Scent |
-| Goldeen | 225 | 50 | 55187 | 52428 | 15% | 5% | 15% | Fishing |
-| Seaking | 60 | 75 | 37448 | 41942 | 25% | 5% | 25% | Fishing |
-| Scyther | 45 | 125 | 34952 | 41942 | 45% | 10% | 45% | Sweet Scent |
-| Pinsir | 45 | 125 | 34952 | 41942 | 45% | 10% | 45% | Sweet Scent |
-| Tauros | 45 | 125 | 34952 | 41942 | 45% | 10% | 45% | Sweet Scent |
-| Magikarp | 255 | 25 | 55187 | 55187 | 10% | 5% | 10% | Fishing |
-| Dratini | 45 | 100 | 34952 | 41942 | 35% | 5% | 35% | Fishing |
-| Dragonair | 45 | 125 | 34952 | 41942 | 45% | 10% | 45% | Fishing |
-
-## 13. Final catch cluster construction
-
-For every possible raw starting position, Exeggscape tests four consecutive shake states against the applicable catch threshold.
-
-Consecutive successful starting positions are merged into a catch cluster.
-
-Because a stable battle advances by two raw calls per video frame, the even and odd raw parity lanes are counted separately.
-
-For a cluster from start to end:
-
-    evenCount = number of even raw starting positions
-    oddCount = number of odd raw starting positions
-    finalClusterSize = min(evenCount, oddCount)
-
-The final Safari Ball cluster size must independently satisfy the user selected Minimum safe cluster value.
-
-## 14. Flee and Bait windows
-
-The route planner searches the first flee and Bait windows independently from the final catch cluster.
-
-A same parity candidate p is safe when:
-
-    high16(state[p + offset]) mod 100 >= fleePercent
-
-Recorded offsets:
-
-| Window | Offset |
-| --- | ---: |
-| First wild text flee check | 7 |
-| Bait related flee check | 0 |
-
-The first flee and Bait window sizes must each independently satisfy the same user selected minimum. They may be larger than the final catch cluster and larger than one another.
-
-## 15. Complete Bait plus Rock route
-
-Recorded constants:
-
-    firstAToStableRaw = 15
-    baitToNextFleeAdvances = 310
-    baitRockExtraRawCalls = 16
-    minimumPhase1Nominal = 700
-    minimumPhase2 = 600
-    minimumPhase3 = 1792
-
-1792 advances correspond to slightly more than 30 seconds.
-
-For a final catch cluster aim:
-
-    normalTotal = timerForRawAim(catchAim)
-    routeTotal = normalTotal − baitRockExtraRawCalls / 2
-
-Therefore:
-
-    routeTotal = normalTotal − 8
-
-For a selected first flee aim:
-
-    phase1Nominal = timerForRawAim(fleeAim)
-    phase1Displayed = phase1Nominal − 7
-
-For a selected Bait aim:
-
-    phase2 = (baitAim − fleeAim − 15) / 2 − 310
-
-The remaining interval is:
-
-    phase3 = routeTotal − phase1Nominal − phase2
-
-The nominal Phase 1 value is used to construct the route. The real time display adjustment is applied only after the route has been calculated.
-
-The route must satisfy:
-
-    phase1Nominal >= 700
-    phase2 >= 600
-    phase3 >= 1792
-    firstFleeWindowSize >= minimumSafe
-    baitWindowSize >= minimumSafe
-    finalCatchClusterSize >= minimumSafe
-
-The three size checks are independent. Width in one window cannot compensate for a different window below the selected minimum.
-
-## 16. Relationship between alternative routes
-
-For a fixed encounter method, PID roll count and final catch cluster aim:
-
-    routeTotal = constant
-
-Different first flee and Bait aims redistribute that constant total between Phase 1, Phase 2 and Phase 3.
-
-Therefore, two routes leading to the same final catch cluster have the same total time.
-
-A route leading to a later final catch cluster has a longer total time.
-
-Results are ranked so that the first route is normally the preferred proposal.
-
-### Independent minimum example
-
-Using Chansey with the default fixture:
-
-    Encounter Seed: A58A0FBF
-    PID: 6937DA48
-    Rules: International
-    Minimum safe cluster: 12
-    Phase 1: 34036
-    Phase 2: 607
-    Phase 3: 42320
-    Catch cluster: 153460 to 153483
-    Catch aim: 153472
-    Window sizes: 17 / 16 / 12
-
-This route satisfies the minimum independently. The first flee window has 17 safe positions, the Bait window has 16 and the final catch cluster has 12. The configured value is a lower bound rather than a forced size for every displayed window.
-
-## 17. Nidorino reference fixture
-
-    Species: Nidorino
-    Encounter Seed: A58A0FBF
-    Previous Seed: 0928ECFC
-    PID: 6937DA48
-    Nature: Modest
-    PID rolls: 15
-    Generation calls: 35
-
-Ball only reference:
-
-    Catch cluster: 7274 to 7304
-    Aim: 7289
-    Final catch cluster size: 15
-    Nominal timer: 3886
-    Displayed real time timer: 3879
-
-Current Bait plus Rock model output:
-
-    International: 1001 / 607 / 2263
-    Japanese model: 1001 / 649 / 2221
-
-The Japanese values are expected model output and are not Japanese retail validation.
-
-## 18. Fishing Dragonair reference fixture
-
-    Species: Dragonair
-    Encounter Seed: 6FEFA0E3
-    Previous Seed: 7A7B3C30
-    PID: 207903DC
-    PID rolls: 3
-    Generation calls: 11
-
-Validated fishing route:
-
-    Phase 1 displayed: 7372
-    Phase 2: 605
-    Phase 3: 5700
-    First flee aim: 14664
-    Bait aim: 16509
-    Catch cluster: 27284 to 27297
-    Catch aim: 27291
-    Final catch cluster size: 7
-
-Encounter timing comparison:
-
-    Sweet Scent nominal Phase 1: 7586
-    Fishing nominal Phase 1: 7379
-    Fishing displayed Phase 1: 7372
-
-The nominal Sweet Scent and fishing difference is exactly 207.
-
-This fishing catch route was reproduced successfully on German FireRed retail hardware.
-
-## 19. Retail evidence
-
-German FireRed retail testing has confirmed:
-
-- Ball only catch cluster manipulation
-- Bait plus Rock catch manipulation
-- The first interval real time adjustment
-- Unchanged later Bait plus Rock phases
-- The fishing encounter lead used by the Dragonair route
-- Bait plus Rock execution across multiple species
-
-Chansey and Parasect tests confirmed the connected Bait plus Rock mechanism across species.
-
-## 20. Current validation limits
-
-The following have not yet been tested by the creator:
-
-- Pokémon LeafGreen
-- Japanese retail
-- Every non German game language
-
-The Japanese rules mode remains an expected mathematical interpretation of the reported bug until Japanese retail evidence is available.
-
-Fishing cast, dot and bite manipulation are outside the current catch route model.
-
-## 21. Provenance
-
-Exeggscape is an independent Go implementation using a native Win32 interface.
-
-The program does not bundle source code or binaries from Ten Lines, PokéFinder, EonTimer, pret, mGBA or BizHawk.
-
-These projects were used as references, research tools or validation tools.
-
-The Go module currently uses no external Go dependencies.
+RAM injection values are finished before-A states. The first accepted-A sample is two raw calls later in battle. The retail-only −7 correction is not applied to RAM or TAS coordinates. The manual Ball timing measurements were intentionally made without Rock; full Bait + Rock route tests included untimed Rock.

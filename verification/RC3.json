@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0-rc.3",
+  "tested_on": "2026-12-10",
+  "target": "Windows x64 (GUI subsystem)",
+  "go_version": "go1.27.4",
+  "gui_sha256": "0216664e5ddfb87a6da0d06f98a12ef3bc6fbf620ccc2eb8a2c68fb885f765c7",
+  "tests_passed_including_subtests": 123,
+  "top_level_tests_passed": 56,
+  "portable_tests_and_race_detector": "pass",
+  "portable_vet": "pass",
+  "windows_vet_excluding_unsafeptr": "pass",
+  "quick_guide_cases": 24,
+  "interface_languages": 6,
+  "verified_player_text": [
+    "Quick guide reuses the Catch mode and Find routes labels.",
+    "Button and column hints give the in-game action for the selected phase.",
+    "The selected route displays the final timer values, with no adjustment equation."
+  ],
+  "cli_regression": "The Italian Seaking (Ball only) and Slowpoke (Bait + Rock) JSON results matched RC2 byte for byte, including developer diagnostics.",
+  "icon_resource_frames": 9,
+  "gui_runtime": "Wine exited before the window opened. No native Windows visual test."
+}

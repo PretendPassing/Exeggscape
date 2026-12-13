@@ -1,0 +1,6 @@
+?   	exeggscape/cmd/exeggscape	[no test files]
+ok  	exeggscape/cmd/exeggscape-cli	1.015s
+ok  	exeggscape/internal/i18n	1.016s
+ok  	exeggscape/internal/model	1.015s
+ok  	exeggscape/internal/planner	1.220s
+ok  	exeggscape/internal/ui	1.025s
