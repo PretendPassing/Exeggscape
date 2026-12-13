@@ -1,12 +1,12 @@
-# Exeggscape
+# Exeggscape 1.0
 
 You hit your shiny in the Safari Zone. **When do you throw the ball?**
 
 Exeggscape turns your planned encounter into a timed catch route for EonTimer. It runs on Windows x64 and is built exclusively for original **Pokémon FireRed and LeafGreen** GBA cartridges. Switch versions are unsupported.
 
-[**Windows downloads · current alpha**](https://github.com/PretendPassing/Exeggscape/releases) · [**Video guide · 6:06**](docs/media/Exeggscape-Guide.mp4?raw=true) · [Written guide](docs/USER_GUIDE.md) · [Discord](https://discord.gg/uxn3JbkaNr)
+[**Written guide**](docs/USER_GUIDE.md) · [Discord](https://discord.gg/uxn3JbkaNr)
 
-[![Exeggscape 1.0 video guide — Safari Zone catch RNG](docs/media/cover.jpg)](docs/media/Exeggscape-Guide.mp4?raw=true)
+![Exeggscape 1.0 — Safari Zone catch RNG](docs/media/cover.jpg)
 
 ## Plan a catch
 
