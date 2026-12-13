@@ -6,7 +6,7 @@ Exeggscape turns your planned encounter into a timed catch route for EonTimer. I
 
 [**Written guide**](docs/USER_GUIDE.md) · [Discord](https://discord.gg/uxn3JbkaNr)
 
-![Exeggscape 1.0 — Safari Zone catch RNG](docs/media/cover.jpg)
+[![Watch the Exeggscape 1.0 guide on YouTube](docs/media/cover.jpg)](https://youtu.be/NeYpVEe2IeA)
 
 ## Plan a catch
 
